@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ahmad Mustofa Zakariya - Portfolio</title>
+    <script>
+      // Suppress benign WebSocket/Vite HMR connection errors inside sandboxed development environment
+      window.addEventListener('error', function(e) {
+        if (e.message && (e.message.includes('WebSocket') || e.message.includes('vite') || e.message.includes('websocket'))) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }, true);
+      window.addEventListener('unhandledrejection', function(e) {
+        const reason = e.reason && (e.reason.message || e.reason);
+        if (reason && typeof reason === 'string' && (reason.includes('WebSocket') || reason.includes('vite') || reason.includes('websocket'))) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }, true);
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
